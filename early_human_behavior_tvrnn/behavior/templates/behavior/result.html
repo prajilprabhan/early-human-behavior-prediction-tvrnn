@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Result</title>
+</head>
+<body>
+  <h1>Uploaded video</h1>
+  <video src="{{ record.video.url }}" controls width="480"></video>
+  <p><a href="{% url 'home' %}">Upload another</a></p>
+    <p>Frames extracted: {{ frame_count }}</p>
+</body>
+</html>
