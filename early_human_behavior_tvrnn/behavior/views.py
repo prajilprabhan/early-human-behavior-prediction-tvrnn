@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import VideoForm
 from .models import Prediction
 from ml.features import read_frames
+from ml.features import extract, read_frames
 
 def home(request):
     form = VideoForm(request.POST or None, request.FILES or None)
@@ -14,6 +15,6 @@ def home(request):
 
 def result(request, pk):
     record = get_object_or_404(Prediction, pk=pk)
-    frames = read_frames(record.video.path)
+    features = extract(read_frames(record.video.path))
     return render(request, "behavior/result.html",
-                  {"record": record, "frame_count": len(frames)})
+                  {"record": record, "shape": features.shape})
