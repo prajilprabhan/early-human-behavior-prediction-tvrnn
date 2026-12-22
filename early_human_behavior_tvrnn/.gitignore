@@ -29,3 +29,19 @@ db.sqlite3-journal
 .DS_Store
 Thumbs.db
 desktop.ini
+early_human_behavior_tvrnn/data/
+data/
+/data/
+
+# Ignore complete dataset folder
+data/
+
+# Ignore generated ML features
+*.npy
+*.avi
+*.mp4
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
