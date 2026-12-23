@@ -5,9 +5,31 @@
   <title>Result</title>
 </head>
 <body>
-  <h1>Uploaded video</h1>
+  <h1>Prediction</h1>
+  <p>Predicted from the first {{ d.observed_seconds }} s of the video</p>
+  <h2>{{ d.label }} ({{ d.confidence }}%)</h2>
+
+  {% if d.early_seconds %}
+    <p>Reliable from {{ d.early_seconds }} s.</p>
+  {% else %}
+    <p>Not reliable yet (confidence below 60%). Allow the model to see more seconds.</p>
+  {% endif %}
+
   <video src="{{ record.video.url }}" controls width="480"></video>
+
+  <h3>Top predictions</h3>
+  <ul>
+    {% for t in d.top %}<li>{{ t.label }}: {{ t.confidence }}%</li>{% endfor %}
+  </ul>
+
+  <h3>How the prediction changed over time</h3>
+  <table border="1" cellpadding="4">
+    <tr><th>Time (s)</th><th>Prediction</th><th>Confidence</th></tr>
+    {% for t in d.timeline %}
+      <tr><td>{{ t.seconds }}</td><td>{{ t.label }}</td><td>{{ t.confidence }}%</td></tr>
+    {% endfor %}
+  </table>
+
   <p><a href="{% url 'home' %}">Upload another</a></p>
-      <p>Feature shape (frames, values): {{ shape }}</p>
 </body>
 </html>

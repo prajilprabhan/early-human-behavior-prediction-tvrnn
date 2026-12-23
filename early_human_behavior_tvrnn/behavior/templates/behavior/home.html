@@ -7,6 +7,7 @@
 </head>
 <body>
     <h2>Welcome user</h2>
+      {% for message in messages %}<p style="color:#b00">{{ message }}</p>{% endfor %}
      <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
