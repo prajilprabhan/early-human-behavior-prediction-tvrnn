@@ -13,3 +13,11 @@ Based on: Y. Zhang, C. Mitelut, D. J. Arpin, D. Vaillancourt, T. Murphy and S. S
 3. The TV-RNN reads the features in order. Its weights change every 5 frames (1 second), and the hidden state carries over between windows.
 4. After every frame the model gives a probability for each behavior, so a prediction is available early.
 5. The app shows the predicted behavior, its confidence, the earliest second at which the prediction became reliable (stable and at least 60% confident), and how the prediction changed over time.
+
+
+## Current features
+
+- Video upload with a choice of how many seconds the model may see (1 to 6)
+- Early behavior prediction with confidence, top 3 results and a time-based prediction table
+- Prediction history stored in the database
+- Training from labelled folders, with resume support when new videos are added
